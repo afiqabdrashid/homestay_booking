@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  homestay: one
+  person: one
+  start_date: 2025-06-12
+  end_date: 2025-06-12
+
+two:
+  homestay: two
+  person: two
+  start_date: 2025-06-12
+  end_date: 2025-06-12

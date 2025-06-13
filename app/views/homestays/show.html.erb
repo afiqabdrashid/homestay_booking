@@ -1,0 +1,73 @@
+<div class="max-w-7xl mx-auto">
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+    <div class="px-4 py-5 sm:px-6">
+      <h3 class="text-lg leading-6 font-medium text-gray-900"><%= @homestay.name %></h3>
+      <p class="mt-1 max-w-2xl text-sm text-gray-500"><%= @homestay.location %></p>
+    </div>
+    <div class="border-t border-gray-200">
+      <dl>
+        <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Name</dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @homestay.name %></dd>
+        </div>
+        <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Location</dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @homestay.location %></dd>
+        </div>
+        <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Description</dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @homestay.description %></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="mt-8">
+    <div class="bg-white shadow sm:rounded-lg">
+      <div class="px-4 py-5 sm:p-6">
+        <h3 class="text-lg leading-6 font-medium text-gray-900">Book this Homestay</h3>
+        
+        <%= form_with(model: [@homestay, @booking], local: true, class: "mt-6 space-y-6") do |f| %>
+          <%= f.fields_for :person, @person do |person_form| %>
+            <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+              <div class="sm:col-span-3">
+                <%= person_form.label :full_name, class: "block text-sm font-medium text-gray-700" %>
+                <%= person_form.text_field :full_name, required: true, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+              </div>
+
+              <div class="sm:col-span-3">
+                <%= person_form.label :email, class: "block text-sm font-medium text-gray-700" %>
+                <%= person_form.email_field :email, required: true, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+              </div>
+
+              <div class="sm:col-span-3">
+                <%= person_form.label :phone, class: "block text-sm font-medium text-gray-700" %>
+                <%= person_form.telephone_field :phone, required: true, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+              </div>
+            </div>
+          <% end %>
+
+          <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+            <div class="sm:col-span-3">
+              <%= f.label :start_date, class: "block text-sm font-medium text-gray-700" %>
+              <%= f.date_field :start_date, required: true, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+            </div>
+
+            <div class="sm:col-span-3">
+              <%= f.label :end_date, class: "block text-sm font-medium text-gray-700" %>
+              <%= f.date_field :end_date, required: true, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <%= f.submit "Book Now", class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6">
+    <%= link_to "Back to Homestays", homestays_path, class: "text-indigo-600 hover:text-indigo-500" %>
+  </div>
+</div> 
